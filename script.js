@@ -1,10 +1,14 @@
 const cells = document.querySelectorAll(".cell");
 const statusText = document.getElementById("status");
 const resetBtn = document.getElementById("reset-btn");
+const scoreXEl = document.getElementById("score-x");
+const scoreOEl = document.getElementById("score-o");
+const scoreDrawEl = document.getElementById("score-draw");
 
 let board = ["", "", "", "", "", "", "", "", ""];
 let currentPlayer = "X";
 let gameActive = true;
+const scores = { X: 0, O: 0, draw: 0 };
 
 const winConditions = [
   [0, 1, 2],
@@ -42,6 +46,8 @@ function checkResult() {
 
   if (winningCombo) {
     winningCombo.forEach((index) => cells[index].classList.add("win"));
+    scores[currentPlayer]++;
+    updateScoreboard();
     statusText.textContent = `Player ${currentPlayer} Wins!`;
     statusText.style.color = "#22c55e";
     gameActive = false;
@@ -49,6 +55,8 @@ function checkResult() {
   }
 
   if (!board.includes("")) {
+    scores.draw++;
+    updateScoreboard();
     statusText.textContent = "It's a Draw!";
     statusText.style.color = "#eab308";
     gameActive = false;
@@ -58,6 +66,12 @@ function checkResult() {
   currentPlayer = currentPlayer === "X" ? "O" : "X";
   statusText.textContent = `Player ${currentPlayer}'s Turn`;
   statusText.style.color = currentPlayer === "X" ? "#38bdf8" : "#f43f5e";
+}
+
+function updateScoreboard() {
+  scoreXEl.textContent = scores.X;
+  scoreOEl.textContent = scores.O;
+  scoreDrawEl.textContent = scores.draw;
 }
 
 function resetGame() {
