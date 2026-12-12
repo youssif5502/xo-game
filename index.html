@@ -9,11 +9,17 @@
 <body>
   <main class="container">
     <h1>Tic-Tac-Toe</h1>
-    <p id="status" class="status">Player X's Turn</p>
+
+    <div class="mode-selector">
+      <button id="mode-cpu" class="mode-btn active">vs Computer</button>
+      <button id="mode-friend" class="mode-btn">vs Friend</button>
+    </div>
+
+    <p id="status" class="status">Your Turn (X)</p>
 
     <div class="scoreboard">
       <div class="score-box">
-        <span id="label-x">Player X</span>
+        <span id="label-x">You (X)</span>
         <strong id="score-x">0</strong>
       </div>
       <div class="score-box">
@@ -21,7 +27,7 @@
         <strong id="score-draw">0</strong>
       </div>
       <div class="score-box">
-        <span id="label-o">Player O</span>
+        <span id="label-o">Computer (O)</span>
         <strong id="score-o">0</strong>
       </div>
     </div>
